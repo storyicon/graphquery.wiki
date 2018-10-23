@@ -1,5 +1,3 @@
-# GraphQuery Roadmap
-
 In order to move the GraphQuery ecosystem forward, we realize that it is essential to build a community, so we can move uniformly.
 
 There are few key points that need to happen in the short/mid term, divided into two main sections:

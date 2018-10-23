@@ -1,5 +1,3 @@
-# Syntax        
-
 The syntax of GraphQuery consists of [fieldname](#1-fieldname), [pipeline](#2-pipeline) and [children](#3-children). They define  text extraction rules and data return formats:                 
 
 1. [fieldname](#1-fieldname) defines the name of the return field.        

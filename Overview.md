@@ -1,20 +1,18 @@
-# Overview 
 GraphQuery is an easy to use query language, it has built-in `Xpath/CSS/Regex/JSONpath` selectors and enough built-in `text processing functions`.    
 The most amazing thing is that you can use the minimalist GraphQuery syntax to get `any data structure you want`.     
 
 <!-- TOC -->
 
-- [Overview](#overview)
-    - [Features](#features)
-        - [1. Language-independent](#1-language-independent)
-        - [2. Multiple selector syntax support](#2-multiple-selector-syntax-support)
-        - [3. Complete function](#3-complete-function)
-    - [Getting Started](#getting-started)
-        - [1. First example](#1-first-example)
-        - [2. Pipeline](#2-pipeline)
-    - [Install](#install)
-        - [1. Golang:](#1-golang)
-        - [2. Other language](#2-other-language)
+- [Features](#features)
+    - [1. Language-independent](#1-language-independent)
+    - [2. Multiple selector syntax support](#2-multiple-selector-syntax-support)
+    - [3. Complete function](#3-complete-function)
+- [Getting Started](#getting-started)
+    - [1. First example](#1-first-example)
+    - [2. Pipeline](#2-pipeline)
+- [Install](#install)
+    - [1. Golang:](#1-golang)
+    - [2. Other language](#2-other-language)
 
 <!-- /TOC -->
 
