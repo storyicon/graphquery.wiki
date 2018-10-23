@@ -1,5 +1,3 @@
-# Home
-
 Here is the detail documentation of GraphQuery.    
 * In [Overview](https://github.com/storyicon/graphquery/wiki/overview#overview), through a simple example to understand the syntax framework of GraphQuery     
 * In [Syntax](https://github.com/storyicon/graphquery/wiki/syntax#syntax), we can understand the syntax of GraphQuery in detail through abundant examples.
