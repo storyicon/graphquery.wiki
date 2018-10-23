@@ -1,45 +1,44 @@
-Overview     
-Syntax   
-    1. Fieldname         
-    2. Pipeline          
-        2-1. css    
-        2-2. json    
-        2-3. xpath    
-        2-4. regex    
-        2-5. trim    
-        2-6. template    
-        2-7. attr    
-        2-8. eq    
-        2-9. string    
-        2-10. text    
-        2-11. link    
-        2-12. replace    
-    3. children         
-        3-1. no child
-        3-2. array
-        3-3. object
-        3-4. object array 
-Examples           
-    1. Get Single Value     
-    2. Get Array    
-    3. Get Object      
-    4. Get Array of Objects         
-Extended reading
-    JSON Path Syntax
-## Overview
-## Syntax        
+# Syntax        
 
-The syntax of GraphQuery consists of `fieldname`, `pipeline` and `children`. They define  text extraction rules and data return formats:           
-* `fieldname` defines the name of the return field.        
-* `pipeline` defines the rules of text extraction and processing.       
-* `children` defines the contents and structure of child elements.       
+The syntax of GraphQuery consists of [fieldname](#1-fieldname), [pipeline](#2-pipeline) and [children](#3-children). They define  text extraction rules and data return formats:                 
 
-### 1. Fieldname
-Fieldname defines the name of the field that returns the result.The composition of fieldname allows `English letters, numbers and underscores`.     
+1. [fieldname](#1-fieldname) defines the name of the return field.        
+2. [pipeline](#2-pipeline) defines the rules of text extraction and processing.       
+3. [children](#3-children) defines the contents and structure of child elements.         
+
+<!-- TOC -->
+
+- [Syntax](#syntax)
+    - [1. Fieldname](#1-fieldname)
+    - [2. Pipeline](#2-pipeline)
+        - [1. css | Use CSS selector to select elements](#1-css--use-css-selector-to-select-elements)
+        - [2. json | Use JSON selector to select elements](#2-json--use-json-selector-to-select-elements)
+        - [3. xpath | Use Xpath selector to select elements](#3-xpath--use-xpath-selector-to-select-elements)
+        - [4. regex | Use regular expressions to select elements](#4-regex--use-regular-expressions-to-select-elements)
+        - [5. trim | Remove blanks from both ends of text](#5-trim--remove-blanks-from-both-ends-of-text)
+        - [6. template | Use Template Strings](#6-template--use-template-strings)
+        - [7. attr | Get current element properties](#7-attr--get-current-element-properties)
+        - [8. eq | Get an element in the element collection](#8-eq--get-an-element-in-the-element-collection)
+        - [9. string | Get the native string of the element](#9-string--get-the-native-string-of-the-element)
+        - [10. text | Get the innter text of the element](#10-text--get-the-innter-text-of-the-element)
+        - [11. link | Reference the text of field](#11-link--reference-the-text-of-field)
+        - [12. replace | Replace the text in the element](#12-replace--replace-the-text-in-the-element)
+    - [3. Children](#3-children)
+        - [1. Get only one text](#1-get-only-one-text)
+        - [2. Get an object result](#2-get-an-object-result)
+        - [3. Get an array result](#3-get-an-array-result)
+        - [4. Get an object array result](#4-get-an-object-array-result)
+
+<!-- /TOC -->
+
+
+## 1. Fieldname        
+
+Fieldname defines the name of the field that returns the result.The composition of fieldname allows `English letters, numbers and underscores`.             
 
 > When the beginning and end of fieldname are wrapped by two consecutive underlines, the field will not output in the result. This is usually used for temporary compute nodes
          
-For example:
+For example:        
 ```html
 <library>
 <!-- Great book. -->
@@ -49,27 +48,34 @@ For example:
 </book>
 </library>
 ```
+
 ```
 {
     title1 `css("title")`
     isbn `css("isbn")`
     __isbn__ `css("isbn")`
 }
-```
-Result: 
+```        
+
+Result:         
+
 ```
 {
     "isbn": "0836217462",
     "title1": "Star Wars"
 }
-```
+```        
+
 `title1`, `isbn` and `__isbn__` are all fieldname, because __isbn__ is wrapped by two successive underlines, it will not be exported.      
  
 
-### 2. Pipeline
-> Pipeline is defined by a set of functions wrapped in backquotes. It defines the text extraction and processing rules for the current Field. Functions in Pipeline are `case-sensitive`, and parameters need to be wrapped in `double quotes`.
+## 2. Pipeline        
 
-For example, the documents and definitions of GraphQuery are as follows:        
+> Pipeline is defined by a set of functions wrapped in backquotes. It defines the text extraction and processing rules for the current Field. Functions in Pipeline are `case-sensitive`, and parameters need to be wrapped in `double quotes`.        
+
+
+For example, the documents and definitions of GraphQuery are as follows:            
+
 ```html
 <library>
 <!-- Great book. -->
@@ -78,23 +84,30 @@ For example, the documents and definitions of GraphQuery are as follows:
     <title lang="en"> Star Wars  </title>
 </book>
 </library>
-```
+```        
+
 ```
 bookname `css("title");text();trim()`
-```
-In the above definition, the field bookname's pipeline is `css("title");text();trim()`, it tells the processor that the processing flow of field bookname is as follows:
+```        
+
+In the above definition, the field bookname's pipeline is `css("title");text();trim()`, it tells the processor that the processing flow of field bookname is as follows:        
+
 1. Use the CSS selector `title` to select the node `<title lang="en"> Star Wars  </title>` from the document and pass to the next function.
+
 2. The text () function receives the `<title lang="en"> Star Wars  </title>` passed by the previous function and extracts the text contained in it " Star Wars  ".
+
 2. The trim() function receives " Star Wars  ", removing the space at the ends of the text, and returning the result "Star Wars".     
 
 Therefore, the final return result is "Star Wars". Let's go to [PlayGround]() and have a try.              
 Pipeline is more than just these functions shown in the above example, and the large number of functions built into Pipeline make GraphQuery compatible flexible and powerful.      
-The following tutorial will show you how to use these functions.        
-#### 1. css | Use CSS selector to select elements       
+The following tutorial will show you how to use these functions.       
+
+### 1. css | Use CSS selector to select elements       
 
 css() accepts only one parameter, which is CSS selector.       
 
-Sample:
+Sample:        
+
 ```html
 <library>
 <!-- Great book. -->
@@ -104,17 +117,20 @@ Sample:
 </book>
 </library>
 ```
+
 ```
 bookname `css("title")`
-```
-Result: `"Star Wars"`     
-> Note: When your pipeline ends with css, the GraphQuery engine will automatically call the text() method to remove the HTML / XML tags in the node.If you really want to include the text of the html/xml tag, please call the string() method at the end of pipeline.      
+```        
 
-#### 2. json | Use JSON selector to select elements     
+Result: `"Star Wars"`             
 
-json() accepts only one parameter, which is json path selector. If you are not familiar with the json path syntax, you can jump to [JSON PATH Syntax](#jsonpath).     
+> Note: When your pipeline ends with css, the GraphQuery engine will automatically call the text() method to remove the HTML / XML tags in the node.If you really want to include the text of the html/xml tag, please call the string() method at the end of pipeline.              
 
-Sample:
+### 2. json | Use JSON selector to select elements             
+
+json() accepts only one parameter, which is json path selector. If you are not familiar with the json path syntax, you can jump to [JSON PATH Syntax](#jsonpath).             
+
+Sample:        
 ```json
 {
     "title": "Star Wars",
@@ -122,12 +138,14 @@ Sample:
 ```
 ```
 bookname `json("title")`
-```
-Result: `"Star Wars"`
+```        
 
-#### 3. xpath | Use Xpath selector to select elements     
+Result: `"Star Wars"`        
 
-xpath() accepts only one parameter, which is Xpath selector.
+### 3. xpath | Use Xpath selector to select elements     
+
+xpath() accepts only one parameter, which is Xpath selector.        
+
 ```html
 <library>
 <!-- Great book. -->
@@ -137,17 +155,25 @@ xpath() accepts only one parameter, which is Xpath selector.
 </book>
 </library>
 ```
+
 ```
 bookname `xpath("//title")`
-```
-Result: `"Star Wars"` 
-> Note: When your pipeline ends with xpath, the GraphQuery engine will automatically call the text() method to remove the HTML / XML tags in the node.If you really want to include the text of the html/xml tag, please call the string() method at the end of pipeline.
-#### 4. regex | Use regular expressions to select elements         
+```        
 
-regex() accepts only one parameter, which is regular expressions. The regular expressions in GraphQuery are slightly different from those you learned before.
-1. In GraphQuery, you need to add `/` to both ends of your regular expression.
-2. You can add `w` to the last slash to indicate `without outer`.
-Let's look at an example:
+Result: `"Star Wars"`         
+
+> Note: When your pipeline ends with xpath, the GraphQuery engine will automatically call the text() method to remove the HTML / XML tags in the node.If you really want to include the text of the html/xml tag, please call the string() method at the end of pipeline.        
+
+### 4. regex | Use regular expressions to select elements         
+
+regex() accepts only one parameter, which is regular expressions. The regular expressions in GraphQuery are slightly different from those you learned before.        
+
+1. In GraphQuery, you need to add `/` to both ends of your regular expression.        
+
+2. You can add `w` to the last slash to indicate `without outer`.        
+
+Let's look at an example:                
+
 ```
 <library>
 <!-- Great book. -->
@@ -157,23 +183,30 @@ Let's look at an example:
 </book>
 </library>
 ```
+        
 ```
 {
     isbnA `regex("/<isbn>(.*?)</isbn>/")`
     isbnB `regex("/<isbn>(.*?)</isbn>/w")`
 }
 ```
-Result:
+        
+Result:        
+        
 ```json
 {
     "isbnA": "<isbn>0836217462</isbn>",
     "isbnB": "0836217462"
 }
-```
-You will find that in `witout outer` mode, the result will not contain text at both ends of `(.*?)`.
-#### 5. trim | Remove blanks from both ends of text         
+```        
+
+You will find that in `witout outer` mode, the result will not contain text at both ends of `(.*?)`.      
+
+### 5. trim | Remove blanks from both ends of text              
+
 Trim does not accept any parameters.      
-Sample:
+        
+Sample:        
 ```html
 <library>
 <!-- Great book. -->
@@ -183,21 +216,25 @@ Sample:
 </book>
 </library>
 ```
+
 ```
 {
     booknameA `css("title");text()`
     booknameB `css("title");text();trim()`
 }
-```
-Result: 
+```        
+
+Result:         
+
 ```
 {
     "booknameA": "  Star Wars     ",
     "booknameB": "Star Wars"
 } 
 ```
-#### 6. template | Use Template Strings
-Template accepts only one parameter. It should be a template string. In template method, you can use {$variable name} to reference the calculated key value, and use {$} to reference the field itself. For example:        
+### 6. template | Use Template Strings        
+
+Template accepts only one parameter. It should be a template string. In template method, you can use {$variable name} to reference the calculated key value, and use {$} to reference the field itself. For example:                
 
 ```html
 <library>
@@ -208,6 +245,7 @@ Template accepts only one parameter. It should be a template string. In template
 </book>
 </library>
 ```
+
 ```
 {
     isbn `css("isbn");text()`
@@ -219,8 +257,10 @@ Template accepts only one parameter. It should be a template string. In template
     booknameF `css("title");text();template("{$} [{$isbn}]")`
     booknameG `css("title");text();template("{$} {$isbn}")`
 }
-```
-Result: 
+```        
+
+Result:         
+        
 ```
 {
     "isbn": "0836217462"
@@ -232,12 +272,13 @@ Result:
     "booknameF": "Star Wars [0836217462]",
     "booknameG": "Star Wars 0836217462",
 }
-```
-#### 7. attr | Get current element properties
+```        
 
-regex() accepts only one parameter, which is attribute name.     
+### 7. attr | Get current element properties        
 
-Sample:       
+regex() accepts only one parameter, which is attribute name.             
+
+Sample:               
 ```html
 <library>
 <!-- Great book. -->
@@ -247,13 +288,16 @@ Sample:
 </book>
 </library>
 ```
+
 ```
 {
     bookID `css("book");attr("id")`
     titleLang `css("title");attr("lang")`
 }
 ```
-Result:
+
+Result:        
+
 ```
 {
     "bookID": "b0836217462",
@@ -261,9 +305,9 @@ Result:
 }
 ```
 
-#### 8. eq | Get an element in the element collection
+### 8. eq | Get an element in the element collection        
 
-eq() accepts only one parameter, which is the index of element. Index starts from 0.    
+eq() accepts only one parameter, which is the index of element. Index starts from 0.            
 
 Sample:
 ```html
@@ -273,6 +317,7 @@ Sample:
     <book>Star Wars III</book>
 </library>
 ```
+
 ```
 {
     bookA `css("book");text()`
@@ -281,8 +326,10 @@ Sample:
     bookD `css("book");eq("2");text();`
     bookE `css("book");eq("3");text();`
 }
-```
-Result:
+```        
+
+Result:        
+
 ```
 {
     "bookA": "Star Wars IStar Wars IIStar Wars III",
@@ -293,11 +340,11 @@ Result:
 }
 ```
 
-#### 9. string | Get the native string of the element
+### 9. string | Get the native string of the element        
 
-string() does not accept any parameters. Because the text() method is automatically called when css() or xpath() appear at the end of the pipeline, the string() method can be used to mask this automatic call.
+string() does not accept any parameters. Because the text() method is automatically called when css() or xpath() appear at the end of the pipeline, the string() method can be used to mask this automatic call.        
 
-Sample:
+Sample:        
 ```html
 <library>
 <!-- Great book. -->
@@ -307,6 +354,7 @@ Sample:
 </book>
 </library>
 ```
+
 ```
 {
     isbnA `css("isbn")`
@@ -314,8 +362,10 @@ Sample:
     isbnC `xpath("//isbn")`
     isbnD `xpath("//isbn");string()`
 }
-```
-Result:
+```        
+
+Result:       
+
 ```
 {
     "isbnA": "0836217462",
@@ -325,11 +375,11 @@ Result:
 }
 ```
 
-#### 10. text | Get the innter text of the element
+### 10. text | Get the innter text of the element        
 
 text () does not accept any parameters.      
 
-Sample:
+Sample:        
 ```html
 <library>
 <!-- Great book. -->
@@ -339,13 +389,15 @@ Sample:
 </book>
 </library>
 ```
+
 ```
 {
     isbnA `css("isbn");trim()`
     isbnB `css("isbn");text();trim()`
 }
-```
-Result:
+```        
+Result:        
+
 ```
 {
     "isbnA": "<isbn>   0836217462  </isbn>",
@@ -353,11 +405,12 @@ Result:
 }
 ```
 
-#### 11. link | Reference the text of field
+### 11. link | Reference the text of field        
 
-The link() method takes a parameter, which should be the name of a field that has calculated the result. You can reference the root node with \_\_ROOT\_\_
+The link() method takes a parameter, which should be the name of a field that has calculated the result. You can reference the root node with \_\_ROOT\_\_        
 
-Sample:
+Sample:        
+
 ```html
 <library>
     <script>
@@ -368,27 +421,31 @@ Sample:
     </script>
 </library>
 ```
+
 ```
 {
     json `regex("/template = ([\s\S]*?)</script>/w")`
     title `link("json");json("title")`
     isbn `link("json");json("isbn")`
 }
-```
-Result: 
-```
+```        
+
+Result:         
+
+```        
 {
     "json": "{\n            \"title\": \"Star Wars\",\n            \"isbn\": \"0836217462\",\n        }\n    ",
     "title": "Star Wars"
     "isbn": "0836217462",
 }
 ```
-#### 12. replace | Replace the text in the element
+### 12. replace | Replace the text in the element        
 
-Replace receives two arguments, the first is the string that needs to be replaced, and the second is the string replaced with.
+Replace receives two arguments, the first is the string that needs to be replaced, and the second is the string replaced with.        
 
 
-Sample:
+Sample:        
+
 ```html
 <library>
 <!-- Great book. -->
@@ -398,30 +455,34 @@ Sample:
 </book>
 </library>
 ```
+
 ```
 {
     titleA `css("title");text()`
     titleB `css("title");text();replace(" is OK!", "")`
 }
-```
-Result:
-```
+```         
+
+Result:         
+ 
+```          
 {
     "titleA": "Star Wars is OK!",
     "titleB": "Star Wars"
 }
 ```
 
-### 3. Children
+## 3. Children
 
-Children defines the structure of the child elements and the traversal method. It is defined after the pipeline, usually in the following forms:
+Children defines the structure of the child elements and the traversal method. It is defined after the pipeline, usually in the following forms:        
 
-* NO Child
-* Object
-* Array
-* Object Array          
+* NO Child           
+* Object        
+* Array            
+* Object Array             
 
-The following examples will familiarize you with these types, The following examples all use the following html text as the query object:
+The following examples will familiarize you with these types, The following examples all use the following html text as the query object:        
+
 ```html
     <library>
         <!-- Great book. -->
@@ -449,14 +510,18 @@ The following examples will familiarize you with these types, The following exam
     </library>
 ```
 
-#### 1. Get only one text
-If you only want to get the text of a node, such as a book name, you only need the following GraphQuery:
+### 1. Get only one text       
+
+If you only want to get the text of a node, such as a book name, you only need the following GraphQuery:       
+
 ```
 title `css("title")`
 ```
-Reuslt is `"Being a Dog Is a Full-Time Job"`, the title is no child.
 
-#### 2. Get an Object result
+Reuslt is `"Being a Dog Is a Full-Time Job"`, the title is no child.      
+
+### 2. Get an object result        
+
 ```
 {
     title `css("title")`
@@ -468,8 +533,10 @@ Reuslt is `"Being a Dog Is a Full-Time Job"`, the title is no child.
         dead `css("dead")`
     }
 }
-```
-Result is:
+```       
+
+Result is:        
+
 ```json
 {
     "author": {
@@ -481,14 +548,18 @@ Result is:
     "quote": "I'd dog paddle the deepest ocean.",
     "title": "Test TitleBeing a Dog Is a Full-Time Job"
 }
-```
-The `author` node defines the Object type children, contains three child nodes:
+```      
+
+The `author` node defines the Object type children, contains three child nodes:      
+
 ```
 name `css("name")`
 born `css("born")`
 dead `css("dead")`
-```
-These three child nodes will use the string of the `author` node as the document, The result of author node is:
+```       
+
+These three child nodes will use the string of the `author` node as the document, The result of `author` node is:        
+
 ```
 <author id="CMS">
     <?echo "go rocks"?>
@@ -514,8 +585,9 @@ Result is:
     "Snoopy"
 ]
 ```
-### 4. Get an object array result
-If you only want to get the character data, you need the following GraphQuery:     
+### 4. Get an object array result         
+
+If you only want to get the character data, you need the following GraphQuery:       
 
 ```
 character `css("character")` [
@@ -551,54 +623,3 @@ The child node of `character` is Object Array type. GraphQuery will **traverse**
     dead `css("qualification")`
 }
 ```
-
-
-
-
-
-
-
-
-
-
-## Extended reading
-
-
-<a id="jsonpath"></a>
-### 1. JSON Path Syntax
-A path is a series of keys separated by a dot. A key may contain special wildcard characters '*' and '?'. To access an array value use the index as the key. To get the number of elements in an array or to access a child path, use the '#' character. The dot and wildcard characters can be escaped with '\'.
-```
-{
-  "name": {"first": "Tom", "last": "Anderson"},
-  "age":37,
-  "children": ["Sara","Alex","Jack"],
-  "fav.movie": "Deer Hunter",
-  "friends": [
-    {"first": "Dale", "last": "Murphy", "age": 44},
-    {"first": "Roger", "last": "Craig", "age": 68},
-    {"first": "Jane", "last": "Murphy", "age": 47}
-  ]
-}
-```
-```
-"name.last"          >> "Anderson"
-"age"                >> 37
-"children"           >> ["Sara","Alex","Jack"]
-"children.#"         >> 3
-"children.1"         >> "Alex"
-"child*.2"           >> "Jack"
-"c?ildren.0"         >> "Sara"
-"fav\.movie"         >> "Deer Hunter"
-"friends.#.first"    >> ["Dale","Roger","Jane"]
-"friends.1.last"     >> "Craig"
-```
-You can also query an array for the first match by using #[...], or find all matches with #[...]#. Queries support the ==, !=, <, <=, >, >= comparison operators and the simple pattern matching % operator.
-```
-friends.#[last=="Murphy"].first    >> "Dale"
-friends.#[last=="Murphy"]#.first   >> ["Dale","Jane"]
-friends.#[age>45]#.last            >> ["Craig","Murphy"]
-friends.#[first%"D*"].last         >> "Murphy"
-```
-
-
-
