@@ -6,26 +6,25 @@ The syntax of GraphQuery consists of [fieldname](#1-fieldname), [pipeline](#2-pi
 
 <!-- TOC -->
 
-- [Syntax](#syntax)
-    - [1. Fieldname](#1-fieldname)
-    - [2. Pipeline](#2-pipeline)
-        - [1. css | Use CSS selector to select elements](#1-css--use-css-selector-to-select-elements)
-        - [2. json | Use JSON selector to select elements](#2-json--use-json-selector-to-select-elements)
-        - [3. xpath | Use Xpath selector to select elements](#3-xpath--use-xpath-selector-to-select-elements)
-        - [4. regex | Use regular expressions to select elements](#4-regex--use-regular-expressions-to-select-elements)
-        - [5. trim | Remove blanks from both ends of text](#5-trim--remove-blanks-from-both-ends-of-text)
-        - [6. template | Use Template Strings](#6-template--use-template-strings)
-        - [7. attr | Get current element properties](#7-attr--get-current-element-properties)
-        - [8. eq | Get an element in the element collection](#8-eq--get-an-element-in-the-element-collection)
-        - [9. string | Get the native string of the element](#9-string--get-the-native-string-of-the-element)
-        - [10. text | Get the innter text of the element](#10-text--get-the-innter-text-of-the-element)
-        - [11. link | Reference the text of field](#11-link--reference-the-text-of-field)
-        - [12. replace | Replace the text in the element](#12-replace--replace-the-text-in-the-element)
-    - [3. Children](#3-children)
-        - [1. Get only one text](#1-get-only-one-text)
-        - [2. Get an object result](#2-get-an-object-result)
-        - [3. Get an array result](#3-get-an-array-result)
-        - [4. Get an object array result](#4-get-an-object-array-result)
+- [1. Fieldname](#1-fieldname)
+- [2. Pipeline](#2-pipeline)
+    - [1. css | Use CSS selector to select elements](#1-css--use-css-selector-to-select-elements)
+    - [2. json | Use JSON selector to select elements](#2-json--use-json-selector-to-select-elements)
+    - [3. xpath | Use Xpath selector to select elements](#3-xpath--use-xpath-selector-to-select-elements)
+    - [4. regex | Use regular expressions to select elements](#4-regex--use-regular-expressions-to-select-elements)
+    - [5. trim | Remove blanks from both ends of text](#5-trim--remove-blanks-from-both-ends-of-text)
+    - [6. template | Use Template Strings](#6-template--use-template-strings)
+    - [7. attr | Get current element properties](#7-attr--get-current-element-properties)
+    - [8. eq | Get an element in the element collection](#8-eq--get-an-element-in-the-element-collection)
+    - [9. string | Get the native string of the element](#9-string--get-the-native-string-of-the-element)
+    - [10. text | Get the innter text of the element](#10-text--get-the-innter-text-of-the-element)
+    - [11. link | Reference the text of field](#11-link--reference-the-text-of-field)
+    - [12. replace | Replace the text in the element](#12-replace--replace-the-text-in-the-element)
+- [3. Children](#3-children)
+    - [1. Get only one text](#1-get-only-one-text)
+    - [2. Get an object result](#2-get-an-object-result)
+    - [3. Get an array result](#3-get-an-array-result)
+    - [4. Get an object array result](#4-get-an-object-array-result)
 
 <!-- /TOC -->
 
@@ -126,7 +125,7 @@ Result: `"Star Wars"`
 
 ### 2. json | Use JSON selector to select elements             
 
-json() accepts only one parameter, which is json path selector. If you are not familiar with the json path syntax, you can jump to [JSON PATH Syntax](#jsonpath).             
+json() accepts only one parameter, which is json path selector. If you are not familiar with the json path syntax, you can jump to [JSON Path Syntax](https://github.com/storyicon/graphquery/wiki/extendedreading#json-path-syntax).             
 
 Sample:        
 ```json
