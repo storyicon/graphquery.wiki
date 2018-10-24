@@ -68,8 +68,8 @@ Result:
 
 ## 2. Pipeline        
 
-> Pipeline is defined by a set of functions wrapped in backquotes. It defines the text extraction and processing rules for the current Field. Functions in Pipeline are `case-sensitive`, and parameters need to be wrapped in `double quotes`.        
-
+> Pipeline is defined by a set of functions wrapped in backquotes. It defines the text extraction and processing rules for the current Field. Functions in Pipeline are `case-sensitive`, and parameters need to be wrapped in `double quotes`.     
+> If the function parameter in pipeline contains double quotes, you need to use the `backslash \`  to escape.        
 
 For example, the documents and definitions of GraphQuery are as follows:            
 
@@ -165,9 +165,7 @@ Result: `"Star Wars"`
 
 regex() accepts only one parameter, which is regular expressions. The regular expressions in GraphQuery are slightly different from those you learned before.        
 
-1. In GraphQuery, you need to add `/` to both ends of your regular expression.        
-
-2. You can add `w` to the last slash to indicate `without outer`.        
+> When you have multiple groups in your regular expression, only the value of the first group will be returned.
 
 Let's look at an example:                
 
@@ -183,8 +181,10 @@ Let's look at an example:
         
 ```
 {
-    isbnA `regex("/<isbn>(.*?)</isbn>/")`
-    isbnB `regex("/<isbn>(.*?)</isbn>/w")`
+    isbnA `regex("<isbn>.*?</isbn>")`
+    isbnB `regex("<isbn>(.*?)</isbn>")`
+    titleA `regex("<title lang=\"(.*?)\">(.*?)</title>")`
+    titleB `regex("<title lang=\"(.*?)\">.*?</title>")`
 }
 ```
         
@@ -193,11 +193,13 @@ Result:
 ```json
 {
     "isbnA": "<isbn>0836217462</isbn>",
-    "isbnB": "0836217462"
+    "isbnB": "0836217462",
+    "titleA": "en",
+    "titleB": "en"
 }
 ```        
 
-You will find that in `witout outer` mode, the result will not contain text at both ends of `(.*?)`.      
+You will find that in the regular expression of `titleA`, there are two groups `(.*?)`, but only the result of the **first** group is returned, so it is the same as the result calculated by the `titleB` expression.
 
 ### 5. trim | Remove blanks from both ends of text              
 
@@ -421,7 +423,7 @@ Sample:
 
 ```
 {
-    json `regex("/template = ([\s\S]*?)</script>/w")`
+    json `regex("template = ([\s\S]*?)</script>")`
     title `link("json");json("title")`
     isbn `link("json");json("isbn")`
 }
