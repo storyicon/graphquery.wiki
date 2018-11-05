@@ -20,6 +20,7 @@ The syntax of GraphQuery consists of [fieldname](#1-fieldname), [pipeline](#2-pi
     - [10. text | Get the innter text of the element](#10-text--get-the-innter-text-of-the-element)
     - [11. link | Reference the text of field](#11-link--reference-the-text-of-field)
     - [12. replace | Replace the text in the element](#12-replace--replace-the-text-in-the-element)
+    - [13. absolute | Absolute URL](#13-absolute--absolute-url)
 - [3. Children](#3-children)
     - [1. Get only one text](#1-get-only-one-text)
     - [2. Get an object result](#2-get-an-object-result)
@@ -470,6 +471,38 @@ Result:
     "titleB": "Star Wars"
 }
 ```
+
+### 13. absolute | Absolute URL
+
+Absolute is used to absoluteize the URL. It only receives one argument, it will treat this argument as the parent URL and treat the text value of the current node as a subURL.           
+
+Sample:        
+
+```html
+<library>
+<!-- Great book. -->
+<book id="b0836217462" available="true">
+    <a href="/404.html">404 NOT FOUND</a>
+</book>
+</library>
+```
+
+```
+{
+    urlA `css("a");attr("href")`
+    urlB `css("a");attr("href");absolute("https://google.com")`
+}
+```         
+
+Result:         
+ 
+```          
+{
+    "urlA": "/404.html",
+    "urlB": "https://google.com/404.html"
+}
+```
+
 
 ## 3. Children
 

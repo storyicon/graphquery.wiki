@@ -34,6 +34,7 @@ Here is the detail documentation of GraphQuery.
         - [10. text | Get the innter text of the element](https://github.com/storyicon/graphquery/wiki/syntax#10-text--get-the-innter-text-of-the-element)
         - [11. link | Reference the text of field](https://github.com/storyicon/graphquery/wiki/syntax#11-link--reference-the-text-of-field)
         - [12. replace | Replace the text in the element](https://github.com/storyicon/graphquery/wiki/syntax#12-replace--replace-the-text-in-the-element)
+        - [13. absolute | Absolute URL](https://github.com/storyicon/graphquery/wiki/syntax#13-absolute--absolute-url)
     - [3. Children](https://github.com/storyicon/graphquery/wiki/syntax#3-children)
         - [1. Get only one text](https://github.com/storyicon/graphquery/wiki/syntax#1-get-only-one-text)
         - [2. Get an object result](https://github.com/storyicon/graphquery/wiki/syntax#2-get-an-object-result)
